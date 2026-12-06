@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Birthday Celebration</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { display: flex; flex-direction: column; min-height: 100vh; background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.85)), url('background.jpeg.jpeg'); background-size: cover; background-position: center; background-attachment: fixed; }
+        .welcome-content { max-width: 850px; margin: auto; padding: 60px 30px; text-align: center; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+        .countdown { display: flex; justify-content: center; gap: 15px; margin: 30px 0; }
+        .countdown-box { background: rgba(0,0,0,0.75); border: 1px solid #d4af37; border-radius: 10px; padding: 18px; min-width: 85px; }
+        .countdown-box strong { display: block; font-size: 30px; color: #f0d36c; }
+    </style>
+</head>
+<body>
+    <header class="global-header">
+        <a href="index.html" class="logo">GOLDEN NIGHT</a>
+        <nav class="global-nav">
+            <a href="index.html">Home</a><a href="register.html">Register</a><a href="member_login.html">Member Login</a><a href="admin_login.html">Admin</a>
+        </nav>
+    </header>
+
+    <section class="welcome">
+        <div class="welcome-content">
+            <p style="color:#e5c45a; letter-spacing:5px; font-size:13px; margin-bottom: 25px;">YOU ARE CORDIALLY INVITED</p>
+            <h1 style="color:#f0d36c; font-size:clamp(38px, 7vw, 75px); margin-bottom:20px;">Birthday Celebration</h1>
+            <p style="color:#eeeeee; font-size:16px; margin-bottom:30px;">A special day deserves a special celebration. Join us as we create beautiful memories.</p>
+            <div class="countdown">
+                <div class="countdown-box"><strong id="days">00</strong><span>DAYS</span></div>
+                <div class="countdown-box"><strong id="hours">00</strong><span>HOURS</span></div>
+                <div class="countdown-box"><strong id="minutes">00</strong><span>MINUTES</span></div>
+                <div class="countdown-box"><strong id="seconds">00</strong><span>SECONDS</span></div>
+            </div>
+            <div><a href="register.html" class="gold-button" style="display:inline-block; padding:16px 35px; background:#b89432; color:#080808; text-decoration:none; border-radius:6px; font-weight:bold; margin:10px;">JOIN US</a>
+            <a href="member_login.html" class="gold-button" style="display:inline-block; padding:16px 35px; background:#b89432; color:#080808; text-decoration:none; border-radius:6px; font-weight:bold; margin:10px;">MEMBER LOGIN</a></div>
+        </div>
+    </section>
+
+    <footer class="global-footer">
+        <p>© 2026 Golden Night Birthday Celebration. All rights reserved.</p>
+    </footer>
+    <script>
+        const eventDate = new Date("2026-12-25T20:00:00+03:00").getTime();
+        setInterval(() => {
+            const d = eventDate - new Date().getTime();
+            if (d > 0) {
+                document.getElementById("days").textContent = Math.floor(d / (1000 * 60 * 60 * 24));
+                document.getElementById("hours").textContent = Math.floor((d / (1000 * 60 * 60)) % 24);
+                document.getElementById("minutes").textContent = Math.floor((d / (1000 * 60)) % 60);
+                document.getElementById("seconds").textContent = Math.floor((d / 1000) % 60);
+            }
+        }, 1000);
+    </script>
+</body>
+</html>

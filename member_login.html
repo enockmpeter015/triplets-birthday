@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member Login</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { min-height: 100vh; display: flex; justify-content: center; align-items: center; background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.85)), url('background.jpeg.jpeg'); background-size: cover; }
+        .container { width: 100%; max-width: 450px; padding: 40px; background: rgba(10,10,10,0.9); border: 1px solid #b89535; border-radius: 16px; text-align: center; }
+        input { width: 100%; padding: 15px; margin: 10px 0; border: 1px solid #80651f; border-radius: 8px; background: #171717; color: white; font-size: 16px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 style="color:#d4af37;">Member Login</h1>
+        <div id="errorMsg" style="color:#ff7777; display:none; margin-bottom:15px;">Incorrect PIN.</div>
+        <form id="loginForm">
+            <input type="tel" id="phone" placeholder="Phone Number" pattern="[0-9]{10}" required>
+            <input type="password" id="pin" placeholder="6-Digit PIN" pattern="[0-9]{6}" required>
+            <button type="submit" class="gold-button" style="width:100%; margin-top:20px; padding:15px; background:#d4af37; color:#000; border:none; border-radius:8px; font-weight:bold; cursor:pointer;">LOGIN</button>
+        </form>
+        <a href="index.html" style="display:block; margin-top:20px; color:#d4af37; text-decoration:none;">← Back to Home</a>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

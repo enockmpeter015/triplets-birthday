@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receipt</title>
+    <style>
+        body { background: #111; font-family: Arial, sans-serif; padding: 30px; display: flex; flex-direction: column; align-items: center; }
+        .receipt-wrapper { position: relative; max-width: 650px; width: 100%; }
+        .receipt-bg { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-image: url('background.jpeg.jpeg'); background-size: cover; opacity: 0.12; z-index: 1; border-radius: 10px; }
+        .receipt { position: relative; z-index: 2; background: rgba(255,255,255,0.95); padding: 40px; border: 5px solid #d4af37; border-radius: 10px; }
+        @media print { body { background: white; padding: 0; } .print-button { display: none; } .receipt { border: 4px solid #d4af37; box-shadow: none; } }
+    </style>
+</head>
+<body>
+    <div class="receipt-wrapper">
+        <div class="receipt-bg"></div>
+        <div class="receipt" id="receiptContent" style="display:none;">
+            <h1 style="color:#a78320; text-align:center;">GOLDEN NIGHT</h1>
+            <h2 style="text-align:center; color:#16833a; border:2px solid #16833a; padding:10px;">FULLY PAID</h2>
+            <p><strong>Name:</strong> <span id="rcptName"></span></p>
+            <p><strong>Phone:</strong> <span id="rcptPhone"></span></p>
+            <p><strong>Pledge:</strong> <span id="rcptPledge"></span></p>
+            <p><strong>Paid:</strong> <span id="rcptPaid"></span></p>
+        </div>
+    </div>
+    <button class="print-button" onclick="window.print()" style="margin-top:20px; padding:10px 20px; background:#d4af37; border:none; font-weight:bold; cursor:pointer;">PRINT</button>
+
+    <script>
+        const phone = new URLSearchParams(window.location.search).get('phone');
+        if (phone) {
+            let members = JSON.parse(localStorage.getItem('members')) || [];
+            const m = members.find(x => x.phone === phone);
+            if (m && m.pledge > 0 && m.paid >= m.pledge) {
+                document.getElementById('receiptContent').style.display = 'block';
+                document.getElementById('rcptName').textContent = m.name;
+                document.getElementById('rcptPhone').textContent = m.phone;
+                document.getElementById('rcptPledge').textContent = "KSh " + m.pledge.toFixed(2);
+                document.getElementById('rcptPaid').textContent = "KSh " + m.paid.toFixed(2);
+            } else { alert("Receipt not available."); }
+        }
+    </script>
+</body>
+</html>
